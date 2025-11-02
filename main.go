@@ -16,22 +16,24 @@ func drawSquare(sideLength int) {
 	Up()
 }
 
-func drawPyramid(layerCount int) {
+func preparePosition() {
+	Left()
+	Forward(1)
+	Right()
+	Forward(1)
+	Right()
+}
+
+func drawPyramid(stagesCount int) {
+	stage := 0
 	sideLength := 2
-	for range layerCount {
+	for stage < stagesCount {
 		drawSquare(sideLength)
-
 		// Move to the next square starting point
-		South()
-		Forward(1)
-		West()
-		Forward(1)
-
-		// Reset orientation
-		North()
-
-		// Increase next sqaure size
+		preparePosition()
+		// Increase next square size
 		sideLength += 2
+		stage++
 	}
 }
 
